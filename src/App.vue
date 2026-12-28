@@ -1,47 +1,42 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+const ad = 'Aslı Hira Ağkuş'
+const tanitim =
+  'Bilgisayar alanında kendimi geliştirmeye çalışan bir öğrenciyim. Web geliştirme, Vue ve ekip içi Git/GitHub iş akışlarını öğreniyorum.'
+const konular = [
+  'Vue.js bileşen yapısı ve reaktif veri yönetimi',
+  'Git branch, pull request ve kod inceleme (code review) süreçleri',
+  'REST API ile backend-frontend bağlantısı kurma'
+]
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <main class="container">
+    <h1>Merhaba, ben {{ ad }}</h1>
+    <p>{{ tanitim }}</p>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
+    <h2>Öğrenmek İstediğim Konular</h2>
+    <ul>
+      <li v-for="(konu, index) in konular" :key="index">
+        {{ konu }}
+      </li>
+    </ul>
   </main>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+.container {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+h1 {
+  color: #2c3e50;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+ul {
+  padding-left: 20px;
 }
 </style>
