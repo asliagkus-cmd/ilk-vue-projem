@@ -10,6 +10,10 @@ function isEkle() {
   isler.value.push({ id: Date.now(), metin, tamamlandi: false })
   yeniIs.value = ''
 }
+
+function isSil(id) {
+  isler.value = isler.value.filter((is) => is.id !== id)
+}
 </script>
 
 <template>
@@ -23,6 +27,7 @@ function isEkle() {
     <ul>
       <li v-for="is in isler" :key="is.id">
         <span>{{ is.metin }}</span>
+        <button type="button" @click="isSil(is.id)">Sil</button>
       </li>
     </ul>
   </section>
