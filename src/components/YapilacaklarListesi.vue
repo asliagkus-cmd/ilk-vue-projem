@@ -26,7 +26,10 @@ function isSil(id) {
 
     <ul>
       <li v-for="is in isler" :key="is.id">
-        <span>{{ is.metin }}</span>
+        <label :class="{ tamamlandi: is.tamamlandi }">
+          <input type="checkbox" v-model="is.tamamlandi" />
+          <span>{{ is.metin }}</span>
+        </label>
         <button type="button" @click="isSil(is.id)">Sil</button>
       </li>
     </ul>
@@ -40,4 +43,6 @@ function isSil(id) {
 .todo-form button { padding: 8px 16px; cursor: pointer; }
 ul { list-style: none; padding: 0; }
 li { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; gap: 8px; }
+label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.tamamlandi span { text-decoration: line-through; opacity: 0.6; }
 </style>
